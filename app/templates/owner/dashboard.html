@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Owner Dashboard{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">Owner Dashboard</h3>
+<div class="mb-4">
+  <a href="{{ url_for('owner.owner_reports') }}" class="btn btn-outline-success">Download Booking History Report (PDF)</a>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Upcoming Appointments</div>
+      <div class="card-body overflow-auto">
+        {% if upcoming_appointments %}
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Est. Cost</th>
+                <th>Notes</th>
+                <th>Staff Remark</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in upcoming_appointments %}
+                <tr>
+                  <td>{{ a.id }}</td>
+                  <td>{{ a.service_date }}</td>
+                  <td>{{ a.service_time }}</td>
+                  <td>{{ a.estimated_cost or '-' }}</td>
+                  <td>{{ a.notes or '-' }}</td>
+                  <td>{{ a.staff_remark or '-' }}</td>
+                  <td>
+                    <span class="badge bg-secondary">{{ a.status }}</span>
+                  </td>
+                  <td>
+                    {% if a.status == 'Pending' %}
+                      <a href="{{ url_for('owner.cancel_appointment', appointment_id=a.id) }}" class="btn btn-sm btn-outline-danger">Cancel</a>
+                    {% else %}
+                      -
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="mb-0">No upcoming appointments.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Past Appointments</div>
+      <div class="card-body">
+        {% if past_appointments %}
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Est. Cost</th>
+                <th>Notes</th>
+                <th>Staff Remark</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in past_appointments %}
+                <tr>
+                  <td>{{ a.id }}</td>
+                  <td>{{ a.service_date }}</td>
+                  <td>{{ a.estimated_cost or '-' }}</td>
+                  <td>{{ a.notes or '-' }}</td>
+                  <td>{{ a.staff_remark or '-' }}</td>
+                  <td>
+                    <span class="badge {% if a.status == 'Completed' %}bg-success{% else %}bg-danger{% endif %}">
+                      {{ a.status }}
+                    </span>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="mb-0">No past appointments.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

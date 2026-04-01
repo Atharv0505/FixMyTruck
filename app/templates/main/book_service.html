@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Book Service Appointment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">Book Service Appointment</div>
+      <div class="card-body">
+
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <input type="hidden" name="action" id="book_action" value="">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.name.label(class="form-label") }}
+              {{ form.name(class="form-control") }}
+              {% for error in form.name.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              {{ form.phone.label(class="form-label") }}
+              {{ form.phone(class="form-control") }}
+              {% for error in form.phone.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="mb-3">
+            {{ form.email.label(class="form-label") }}
+            {{ form.email(class="form-control") }}
+            {% for error in form.email.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              {{ form.brand.label(class="form-label") }}
+              {{ form.brand(class="form-select", onchange="document.getElementById('book_action').value='change_brand'; this.form.submit();") }}
+              {% for error in form.brand.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.model.label(class="form-label") }}
+              {{ form.model(class="form-select") }}
+              {% for error in form.model.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.service_type.label(class="form-label") }}
+              {{ form.service_type(class="form-select", onchange="document.getElementById('book_action').value='change_service'; this.form.submit();") }}
+              {% for error in form.service_type.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+          {% if parts %}
+          <div class="mb-3">
+            <label class="form-label">Available Parts</label>
+            <div class="form-text mb-1">Select one or more parts for repair services.</div>
+            <div class="border rounded p-2" style="max-height: 200px; overflow-y: auto;">
+              {% for part in parts %}
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="parts"
+                    id="book_part_{{ part.id }}"
+                    value="{{ part.id }}"
+                    {% if request.form.getlist('parts') and (part.id|string) in request.form.getlist('parts') %}checked{% endif %}>
+                  <label class="form-check-label" for="book_part_{{ part.id }}">
+                    {{ part.part_name }} – ₹ {{ part.price }}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.preferred_date.label(class="form-label") }}
+              {{ form.preferred_date(class="form-control") }}
+              {% for error in form.preferred_date.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              {{ form.preferred_time.label(class="form-label") }}
+              {{ form.preferred_time(class="form-control") }}
+              {% for error in form.preferred_time.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="mb-3">
+            {{ form.location.label(class="form-label") }}
+            {{ form.location(class="form-control") }}
+            {% for error in form.location.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.notes.label(class="form-label") }}
+            {{ form.notes(class="form-control", rows="3") }}
+          </div>
+          <div class="d-grid">
+            <button type="submit"
+                    class="btn btn-primary"
+                    onclick="document.getElementById('book_action').value='submit';">
+              Book Appointment
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

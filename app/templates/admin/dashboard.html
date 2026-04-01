@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">Admin Dashboard</h3>
+
+<div class="row mb-3">
+  <div class="col-md-3">
+    <div class="card text-bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Total Users</h5>
+        <p class="card-text display-6">{{ total_users }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-info mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Owners</h5>
+        <p class="card-text display-6">{{ total_owners }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-secondary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Staff</h5>
+        <p class="card-text display-6">{{ total_staff }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-dark mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Appointments</h5>
+        <p class="card-text display-6">{{ total_appointments }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-md-3">
+    <div class="card text-bg-warning mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Pending Requests</h5>
+        <p class="card-text display-6">{{ pending_requests }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-secondary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">In Progress</h5>
+        <p class="card-text display-6">{{ in_progress }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Completed Services</h5>
+        <p class="card-text display-6">{{ completed_services }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Revenue</h5>
+        <p class="card-text display-6">₹ {{ '%.2f'|format(revenue) }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mb-3">
+  <a href="{{ url_for('admin.users_list') }}" class="btn btn-outline-primary me-2">Manage Users</a>
+  <a href="{{ url_for('admin.manage_brands') }}" class="btn btn-outline-secondary me-2">Truck Brands</a>
+  <a href="{{ url_for('admin.manage_models') }}" class="btn btn-outline-secondary me-2">Truck Models</a>
+  <a href="{{ url_for('admin.manage_services') }}" class="btn btn-outline-secondary me-2">Service Types</a>
+  <a href="{{ url_for('admin.manage_pricing') }}" class="btn btn-outline-secondary me-2">Service Pricing</a>
+  <a href="{{ url_for('admin.all_appointments') }}" class="btn btn-outline-secondary">All Appointments</a>
+  <a href="{{ url_for('admin.reports') }}" class="btn btn-outline-danger me-2">Download PDF Reports</a>
+</div>
+{% endblock %}
+

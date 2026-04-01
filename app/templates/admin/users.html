@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">Manage Users</h3>
+
+<h5 class="mb-2 text-secondary">Owners</h5>
+<div class="card mb-4">
+  <div class="card-body overflow-auto">
+    <table class="table table-striped overflow-auto table-sm mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Active</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% set owner_found = false %}
+        {% for u in users if u.role|lower == 'owner' %}
+          {% set owner_found = true %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge bg-secondary">{{ u.role }}</span></td>
+            <td>
+              {% if u.is_active %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-danger">Inactive</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ url_for('admin.edit_user', user_id=u.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+            </td>
+          </tr>
+        {% endfor %}
+        {% if not owner_found %}
+          <tr>
+            <td colspan="6" class="text-muted">No owners found on this page.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h5 class="mb-2 text-secondary">Staff</h5>
+<div class="card mb-4">
+  <div class="card-body overflow-auto">
+    <table class="table table-striped overflow-auto table-sm mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Active</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% set staff_found = false %}
+        {% for u in users if u.role|lower == 'staff' %}
+          {% set staff_found = true %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge bg-secondary">{{ u.role }}</span></td>
+            <td>
+              {% if u.is_active %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-danger">Inactive</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ url_for('admin.edit_user', user_id=u.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+            </td>
+          </tr>
+        {% endfor %}
+        {% if not staff_found %}
+          <tr>
+            <td colspan="6" class="text-muted">No staff found on this page.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% set other_found = false %}
+{% for u in users if u.role|lower != 'owner' and u.role|lower != 'staff' %}
+  {% set other_found = true %}
+{% endfor %}
+
+{% if other_found %}
+<h5 class="mb-2 text-secondary">Other Users</h5>
+<div class="card mb-4">
+  <div class="card-body overflow-auto">
+    <table class="table table-striped overflow-auto table-sm mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Active</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users if u.role|lower != 'owner' and u.role|lower != 'staff' %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge bg-secondary">{{ u.role }}</span></td>
+            <td>
+              {% if u.is_active %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-danger">Inactive</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ url_for('admin.edit_user', user_id=u.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+<div class="card mb-3">
+  <div class="card-body">
+    <nav class="mb-0">
+      <ul class="pagination mb-0">
+        {% if pagination.has_prev %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('admin.users_list', page=pagination.prev_num) }}">Previous</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+        
+        <li class="page-item disabled">
+          <span class="page-link">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+        </li>
+        
+        {% if pagination.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('admin.users_list', page=pagination.next_num) }}">Next</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</div>
+{% endblock %}

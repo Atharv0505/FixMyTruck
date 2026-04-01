@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Truck Service Management{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    /* NAVBAR BACKGROUND (same color style as your screenshot) */
+
+    .navbar {
+      background: linear-gradient(90deg, #1e66d0, #6a11cb);
+      padding-top: 10px;
+      padding-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    /* BRAND */
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    /* NAV LINKS */
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 500;
+      margin-right: 10px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    /* SMOOTH UNDERLINE ANIMATION */
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: white;
+      transition: 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: white !important;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* LOGIN / REGISTER */
+
+    .navbar .nav-link[href*="login"] {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 6px;
+      padding: 5px 12px;
+      margin-right: 6px;
+    }
+
+    .navbar .nav-link[href*="login"]:hover {
+      background: white;
+      color: #1e66d0 !important;
+    }
+
+    .navbar .nav-link[href*="register"] {
+      background: #ffc107;
+      color: black !important;
+      border-radius: 6px;
+      padding: 5px 12px;
+    }
+
+    .navbar .nav-link[href*="register"]:hover {
+      background: #ffb300;
+    }
+
+    /* HAMBURGER ICON */
+
+    .navbar-toggler {
+      border: none;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    /* MOBILE MENU ANIMATION */
+
+    .navbar-collapse {
+      transition: all 0.4s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{ url_for('main.index') }}">FixMyTruck</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('main.index') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('main.service_calculator') }}">Service Calculator</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('main.book_service') }}">Book Service</a>
+          </li>
+          {% if current_user.is_authenticated %}
+          {% if current_user.role == 'owner' %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('owner.owner_dashboard') }}">Dashboard</a>
+          </li>
+          {% elif current_user.role == 'staff' %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('staff.staff_dashboard') }}">Dashboard</a>
+          </li>
+          {% elif current_user.role == 'admin' %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
+          </li>
+          {% endif %}
+          {% endif %}
+        </ul>
+        <ul class="navbar-nav align-items-center">
+          {% if current_user.is_authenticated %}
+          <li class="nav-item">
+            <span class="navbar-text me-2">Hello, {{ current_user.username }}</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('auth.register') }}">Register</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mb-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <hr class="mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+      {% set endpoint = request.endpoint or '' %}
+      {% set prev = None %}
+      {% set prev_label = None %}
+      {% set next = None %}
+      {% set next_label = None %}
+
+      {# Public flow: Home -> Calculator -> Book Service -> Login/Register/Dashboard #}
+      {% if endpoint == 'main.index' %}
+      {% set next = 'main.service_calculator' %}
+      {% set next_label = 'Next: Service Calculator' %}
+      {% elif endpoint == 'main.service_calculator' %}
+      {% set prev = 'main.index' %}
+      {% set prev_label = 'Previous: Home' %}
+      {% set next = 'main.book_service' %}
+      {% set next_label = 'Next: Book Service' %}
+      {% elif endpoint == 'main.book_service' %}
+      {% set prev = 'main.service_calculator' %}
+      {% set prev_label = 'Previous: Service Calculator' %}
+      {% if current_user.is_authenticated %}
+      {% if current_user.role == 'owner' %}
+      {% set next = 'owner.owner_dashboard' %}
+      {% set next_label = 'Next: Owner Dashboard' %}
+      {% elif current_user.role == 'staff' %}
+      {% set next = 'staff.staff_dashboard' %}
+      {% set next_label = 'Next: Staff Dashboard' %}
+      {% elif current_user.role == 'admin' %}
+      {% set next = 'admin.admin_dashboard' %}
+      {% set next_label = 'Next: Admin Dashboard' %}
+      {% endif %}
+      {% else %}
+      {% set next = 'auth.login' %}
+      {% set next_label = 'Next: Login' %}
+      {% endif %}
+      {% elif endpoint == 'auth.login' %}
+      {% set prev = 'main.book_service' %}
+      {% set prev_label = 'Previous: Book Service' %}
+      {% set next = 'auth.register' %}
+      {% set next_label = 'Next: Register' %}
+      {% elif endpoint == 'auth.register' %}
+      {% set prev = 'auth.login' %}
+      {% set prev_label = 'Previous: Login' %}
+
+      {# Owner flow #}
+      {% elif endpoint == 'owner.owner_dashboard' %}
+      {% set prev = 'main.book_service' %}
+      {% set prev_label = 'Previous: Book Service' %}
+      {% elif endpoint == 'owner.appointments_list' %}
+      {% set prev = 'owner.owner_dashboard' %}
+      {% set prev_label = 'Previous: Owner Dashboard' %}
+
+      {# Staff flow #}
+      {% elif endpoint == 'staff.staff_dashboard' %}
+      {% set prev = 'main.book_service' %}
+      {% set prev_label = 'Previous: Book Service' %}
+
+      {# Admin flow #}
+      {% elif endpoint == 'admin.admin_dashboard' %}
+      {% set prev = 'main.book_service' %}
+      {% set prev_label = 'Previous: Book Service' %}
+      {% set next = 'admin.users_list' %}
+      {% set next_label = 'Next: Manage Users' %}
+      {% elif endpoint == 'admin.users_list' %}
+      {% set prev = 'admin.admin_dashboard' %}
+      {% set prev_label = 'Previous: Admin Dashboard' %}
+      {% set next = 'admin.all_appointments' %}
+      {% set next_label = 'Next: All Appointments' %}
+      {% elif endpoint == 'admin.all_appointments' %}
+      {% set prev = 'admin.users_list' %}
+      {% set prev_label = 'Previous: Manage Users' %}
+      {% endif %}
+
+      <div>
+        {% if prev %}
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for(prev) }}">&laquo; {{ prev_label }}</a>
+        {% endif %}
+      </div>
+      <div>
+        {% if next %}
+        <a class="btn btn-primary btn-sm" href="{{ url_for(next) }}">{{ next_label }} &raquo;</a>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

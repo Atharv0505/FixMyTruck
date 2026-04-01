@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Service Cost Calculator{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Service Cost Calculator</div>
+      <div class="card-body">
+
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <input type="hidden" name="action" id="calc_action" value="">
+
+          <div class="mb-3">
+            {{ form.brand.label(class="form-label") }}
+            {{ form.brand(class="form-select", onchange="document.getElementById('calc_action').value='change_brand'; this.form.submit();") }}
+            {% for error in form.brand.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.model.label(class="form-label") }}
+            {{ form.model(class="form-select") }}
+            {% for error in form.model.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.service_type.label(class="form-label") }}
+            {{ form.service_type(class="form-select", onchange="document.getElementById('calc_action').value='change_service'; this.form.submit();") }}
+            {% for error in form.service_type.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+          {% if parts %}
+          <div class="mb-3">
+            <label class="form-label">Available Parts</label>
+            <div class="form-text mb-1">Select one or more parts for repair services.</div>
+            <div class="border rounded p-2" style="max-height: 200px; overflow-y: auto;">
+              {% for part in parts %}
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="parts"
+                    id="part_{{ part.id }}"
+                    value="{{ part.id }}"
+                    {% if request.form.getlist('parts') and (part.id|string) in request.form.getlist('parts') %}checked{% endif %}>
+                  <label class="form-check-label" for="part_{{ part.id }}">
+                    {{ part.part_name }} – ₹ {{ part.price }}
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+          <div class="d-grid">
+            <button type="submit"
+                    class="btn btn-primary"
+                    onclick="document.getElementById('calc_action').value='submit';">
+              Calculate
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% if result %}
+  <div class="col-md-6">
+    <div class="card border-success">
+      <div class="card-header bg-success text-white">
+        Estimated Service Cost
+      </div>
+      <div class="card-body">
+        <h5 class="card-title">{{ result.service_name }}</h5>
+        <p class="card-text mb-1">Labor Charge: <strong>₹ {{ result.labor_charge }}</strong></p>
+        {% if result.parts %}
+          <hr>
+          <h6>Selected Parts</h6>
+          <ul class="mb-2">
+            {% for p in result.parts %}
+              <li>{{ p.name }} – ₹ {{ p.price }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <hr>
+        <p class="card-text fs-5">Total Estimated Cost: <strong>₹ {{ result.total }}</strong></p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+

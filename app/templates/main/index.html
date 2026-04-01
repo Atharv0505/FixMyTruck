@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}FixMyTruck | Premium Fleet Maintenance{% endblock %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-blue: #0052cc;
+        --accent-orange: #ff6b00;
+        --dark-bg: #0f172a;
+        --glass: rgba(255, 255, 255, 0.05);
+    }
+
+    body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; }
+    h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* --- HERO SECTION --- */
+    .hero-wrapper {
+        position: relative;
+        background: var(--dark-bg);
+        border-radius: 24px;
+        overflow: hidden;
+        margin-top: 20px;
+        padding: 140px 0;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-video-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        object-fit: cover;
+        opacity: 0.4;
+        filter: grayscale(100%) brightness(0.6);
+    }
+
+    .hero-content { position: relative; z-index: 2; color: white; }
+
+    .badge-premium {
+        background: linear-gradient(90deg, var(--accent-orange), #ff9e00);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    /* --- SERVICE CARDS --- */
+    .service-grid-card {
+        background: white;
+        border: 1px solid #eef2f6;
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-grid-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 82, 204, 0.1);
+        border-color: var(--primary-blue);
+    }
+
+    .service-icon-box {
+        width: 60px; height: 60px;
+        background: #f0f7ff;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+    .service-grid-card:hover .service-icon-box {
+        background: var(--primary-blue);
+        color: white !important;
+    }
+
+    /* --- PARTS LIST BADGES --- */
+    .part-tag {
+        font-size: 0.75rem;
+        background: #f1f5f9;
+        color: #475569;
+        padding: 4px 10px;
+        border-radius: 6px;
+        display: inline-block;
+        margin: 2px;
+        font-weight: 600;
+    }
+
+    /* --- STEP PROGRESSION --- */
+    .step-number {
+        font-size: 4rem;
+        font-weight: 800;
+        color: rgba(0, 82, 204, 0.05);
+        position: absolute;
+        top: -10px; right: 20px;
+    }
+
+    .btn-cta {
+        padding: 15px 35px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-cta:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+</style>
+
+<div class="container">
+    <section class="hero-wrapper text-center" data-aos="zoom-out">
+        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=2075&auto=format&fit=crop" class="hero-video-bg" alt="Truck background">
+        
+        <div class="hero-content px-4">
+            <span class="badge-premium" data-aos="fade-down">ISO 9001 CERTIFIED SERVICE</span>
+            <h1 class="display-2 fw-bold mb-3" data-aos="fade-up">Precision Logistics <br><span class="text-primary-emphasis" style="color: #60a5fa !important;">Maintained.</span></h1>
+            <p class="lead mb-5 opacity-75 mx-auto" style="max-width: 700px;" data-aos="fade-up" data-aos-delay="200">
+                The ultimate dashboard for fleet operators. Schedule maintenance for <b>Heavy Duty</b> vehicles and track every bolt and gear in real-time.
+            </p>
+            
+            <div class="d-flex justify-content-center gap-3" data-aos="fade-up" data-aos-delay="400">
+                <a href="{{ url_for('main.book_service') }}" class="btn btn-primary btn-lg btn-cta">
+                    <i class="bi bi-calendar-check me-2"></i>Schedule Repair
+                </a>
+                <a href="{{ url_for('main.service_calculator') }}" class="btn btn-outline-light btn-lg btn-cta">
+                    <i class="bi bi-graph-up me-2"></i>Cost Analysis
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="container py-5 border-bottom">
+    <div class="row text-center opacity-50 grayscale" style="filter: grayscale(1);">
+        <div class="col-3"><h5>VOLVO</h5></div>
+        <div class="col-3"><h5>SCANIA</h5></div>
+        <div class="col-3"><h5>MERCEDES</h5></div>
+        <div class="col-3"><h5>MACK</h5></div>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-end mb-5">
+            <div class="col-md-7">
+                <h6 class="text-primary fw-bold text-uppercase">Specialized Maintenance</h6>
+                <h2 class="display-5 fw-bold">Comprehensive Care</h2>
+            </div>
+            <div class="col-md-5 text-md-end">
+                <p class="text-muted">We source and fit original equipment manufacturer (OEM) grade parts for your entire fleet.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="service-grid-card p-4 h-100">
+                    <div class="service-icon-box text-primary">
+                        <i class="bi bi-gear-fill fs-3"></i>
+                    </div>
+                    <h4>Powertrain</h4>
+                    <p class="text-muted small">Optimizing torque and fuel efficiency through expert drivetrain management.</p>
+                    <div class="mt-3">
+                        <span class="part-tag">Turbo Charger</span>
+                        <span class="part-tag">Gear Box</span>
+                        <span class="part-tag">Timing Belt</span>
+                        <span class="part-tag">Clutch Plate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-grid-card p-4 h-100">
+                    <div class="service-icon-box text-primary">
+                        <i class="bi bi-lightning-fill fs-3"></i>
+                    </div>
+                    <h4>Electrical & Fuel</h4>
+                    <p class="text-muted small">Diagnostic testing and high-performance component installation.</p>
+                    <div class="mt-3">
+                        <span class="part-tag">Fuel Pump</span>
+                        <span class="part-tag">Battery</span>
+                        <span class="part-tag">Alternator</span>
+                        <span class="part-tag">Starter Motor</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-grid-card p-4 h-100">
+                    <div class="service-icon-box text-primary">
+                        <i class="bi bi-shield-shaded fs-3"></i>
+                    </div>
+                    <h4>Chassis & Safety</h4>
+                    <p class="text-muted small">Ensuring maximum road safety and structural integrity under heavy loads.</p>
+                    <div class="mt-3">
+                        <span class="part-tag">Brake Pad</span>
+                        <span class="part-tag">Wheel Bearing</span>
+                        <span class="part-tag">Suspension Spring</span>
+                        <span class="part-tag">Radiator Hose</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-dark text-white rounded-5 mb-5 mx-2 mx-md-0">
+    <div class="container py-4">
+        <h2 class="text-center mb-5" data-aos="fade-up">The Digital Journey</h2>
+        <div class="row g-5">
+            <div class="col-md-4 position-relative" data-aos="fade-right">
+                <div class="step-number">01</div>
+                <h5>Diagnostic Calculation</h5>
+                <p class="opacity-50">Enter your truck's mileage and model for an instant algorithmic cost estimation.</p>
+            </div>
+            <div class="col-md-4 position-relative" data-aos="fade-up">
+                <div class="step-number">02</div>
+                <h5>One-Click Booking</h5>
+                <p class="opacity-50">Reserve a bay at our nearest service hub with automatic calendar integration.</p>
+            </div>
+            <div class="col-md-4 position-relative" data-aos="fade-left">
+                <div class="step-number">03</div>
+                <h5>Real-Time Telemetry</h5>
+                <p class="opacity-50">Track your vehicle through the repair stages via our live status dashboard.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 text-center">
+    <div class="p-5 rounded-5 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #0052cc, #003380);">
+        <div class="position-relative z-2 text-white">
+            <h2 class="display-5 fw-bold mb-4">Minimize Downtime Today</h2>
+            <p class="lead mb-4 opacity-75">Join 500+ fleet owners managing their assets through FixMyTruck.</p>
+            <a href="{{ url_for('main.book_service') }}" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill text-primary">
+                Get Started
+            </a>
+        </div>
+        <div style="position: absolute; width: 300px; height: 300px; background: rgba(255,255,255,0.1); border-radius: 50%; top: -100px; right: -100px;"></div>
+    </div>
+</section>
+
+{% endblock %}
